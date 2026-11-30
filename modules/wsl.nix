@@ -1,5 +1,6 @@
 {
   lib,
+  pkgs,
   config,
   ...
 }:
@@ -10,6 +11,12 @@ let
   winRoot = "${winMount}/Windows";
   system32 = "${winRoot}/System32";
   vscodeBin = "${winMount}/Users/${winUser}/AppData/Local/Programs/Microsoft VS Code/bin";
+  powershellExe = "${system32}/WindowsPowerShell/v1.0/powershell.exe";
+
+  powershellOnPath = pkgs.runCommand "powershell-exe" { } ''
+    mkdir -p $out/bin
+    ln -s ${lib.escapeShellArg powershellExe} $out/bin/powershell.exe
+  '';
 in
 {
   imports = [
@@ -81,6 +88,8 @@ in
 
     # Environment optimizations
     environment = {
+      systemPackages = [ powershellOnPath ];
+
       variables = {
         BROWSER = "${system32}/cmd.exe /c start";
       };
@@ -90,7 +99,7 @@ in
         explorer = "${winRoot}/explorer.exe";
         notepad = "${system32}/notepad.exe";
         cmd = "${system32}/cmd.exe";
-        powershell = "${system32}/WindowsPowerShell/v1.0/powershell.exe";
+        powershell = powershellExe;
         code = "'${vscodeBin}/code'";
       };
     };

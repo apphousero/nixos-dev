@@ -44,6 +44,13 @@ in
 
   programs.oh-my-pi.enable = true;
 
+  home.file.".omp/agent/keybindings.yml".text = builtins.toJSON {
+    "app.clipboard.pasteImage" = [
+      "ctrl+v"
+      "alt+v"
+    ];
+  };
+
   home.shellAliases = sharedShellAliases;
 
   # ── Environment variables ───────────────────────────────────────────────
