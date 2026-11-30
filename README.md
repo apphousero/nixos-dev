@@ -54,6 +54,22 @@ the Linux user, or the C: drive is mounted elsewhere:
 }
 ```
 
+## Image Paste (WSL)
+
+`omp` and Claude Code read clipboard images on WSL by running `powershell.exe`
+from `PATH`. The WSL module keeps the Windows `PATH` out
+(`appendWindowsPath = false`) and installs a `powershell.exe` symlink instead.
+Copy a screenshot on Windows (`Win+Shift+S`), then press `Alt+V` in the prompt.
+This also works inside the bundled tmux config, which leaves `M-v` unbound.
+
+- `omp`: Windows Terminal handles `Ctrl+V` itself, so `homeModules.default`
+  binds `app.clipboard.pasteImage` to `Ctrl+V` and `Alt+V` in
+  `~/.omp/agent/keybindings.yml`.
+- Claude Code: `Alt+V` is its default on WSL; no config needed.
+- `vibe`: clipboard image paste is macOS-only upstream
+  ([mistral-vibe#1684](https://github.com/mistralai/mistral-vibe/issues/1684));
+  attach a saved file with `@path/to/image.png` instead.
+
 ## USB Devices (USB/IP)
 
 The WSL module enables `wsl.usbip`, which installs the `usbip` client and
