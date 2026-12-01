@@ -50,6 +50,11 @@
           localOverlay
         ];
       };
+      vibeModule =
+        { pkgs, ... }:
+        {
+          environment.systemPackages = [ pkgs.mistral-vibe ];
+        };
       commonModules = [
         home-manager.nixosModules.default
         nixvim.nixosModules.default
@@ -91,11 +96,11 @@
       };
 
       nixosModules = {
-        development = mkModule hostModules.dev;
-        desktop = mkModule hostModules.desktop;
+        development = mkModule (hostModules.dev ++ [ vibeModule ]);
+        desktop = mkModule (hostModules.desktop ++ [ vibeModule ]);
         server = mkModule [ ./modules/server.nix ];
         server-containers = mkModule [ ./modules/server-containers.nix ];
-        wsl = mkModule wslModules;
+        wsl = mkModule (wslModules ++ [ vibeModule ]);
       };
       nixosConfigurations = {
         # x86_64 configurations
