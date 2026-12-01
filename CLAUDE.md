@@ -40,8 +40,9 @@ This flake is referenced by other flakes - changes may affect downstream consume
 ## Flake Exports
 
 ### `nixosModules`
-- `development` - Full development module (imports home-manager, nixvim, determinate, oh-my-pi overlay, development.nix)
-- `desktop` - Full desktop module (imports home-manager, nixvim, determinate, oh-my-pi overlay, desktop.nix)
+- `development` - Full development module (imports home-manager, nixvim, determinate, oh-my-pi overlay, development.nix; installs nixpkgs `mistral-vibe`)
+- `desktop` - Full desktop module (imports home-manager, nixvim, determinate, oh-my-pi overlay, desktop.nix; installs nixpkgs `mistral-vibe`)
+- `wsl` - WSL module (imports home-manager, nixvim, determinate, nixos-wsl, vscode-server, oh-my-pi overlay, wsl.nix; installs nixpkgs `mistral-vibe`)
 
 ### `homeModules`
 - `default` - Home Manager configuration (imports nixvim, oh-my-pi Home Manager module, home.nix)

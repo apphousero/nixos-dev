@@ -41,13 +41,9 @@
     let
       systemAarch64 = "aarch64-linux";
       systemX86_64 = "x86_64-linux";
-      localOverlay = _final: prev: {
-        mistral-vibe = import ./packages/mistral-vibe.nix { pkgs = prev; };
-      };
       overlaysModule = {
         nixpkgs.overlays = [
           oh-my-pi-flake.overlays.default
-          localOverlay
         ];
       };
       vibeModule =
@@ -137,16 +133,11 @@
         system:
         let
           pkgs' = nixpkgs.legacyPackages.${system};
-          pkgsUnfree = import nixpkgs {
-            inherit system;
-            config.allowUnfree = true;
-          };
         in
         {
           pi-acp = pkgs'.callPackage ./packages/pi-acp.nix { };
           claude-agent-acp = pkgs'.callPackage ./packages/claude-agent-acp.nix { };
           aoaoe = pkgs'.callPackage ./packages/aoaoe.nix { };
-          mistral-vibe = pkgsUnfree.callPackage ./packages/mistral-vibe.nix { };
         }
       );
     };
