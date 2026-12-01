@@ -46,11 +46,14 @@ Custom Nix packages for `nixos-dev`.
 
 ## mistral-vibe
 
-[mistral-vibe](https://github.com/mistralai/mistral-vibe) - Mistral CLI, re-exported from nixpkgs with the upstream pytest suite skipped via `dontUsePytestCheck = true` (the ~2900 Textual/pytest-asyncio tests are flaky under `pytest-xdist`, and there is no aarch64 cache hit so every rebuild would run them). `pythonImportsCheck` and `versionCheckHook` still run, so `import vibe` and `vibe --version` are verified at build time.
+[mistral-vibe](https://github.com/mistralai/mistral-vibe) - Mistral CLI, re-exported from nixpkgs with all its tests disabled (`doCheck = false; doInstallCheck = false`): the ~2900 Textual/pytest-asyncio tests take too long and there is no aarch64 cache hit, so every rebuild would run them.
+
+nixpkgs builds vibe against pinned `opentelemetry-api` / `textual` versions, so the python deps listed in `rebuiltPythonDeps` are rebuilt from source too; their tests are disabled the same way. If a nixpkgs bump makes more deps rebuild, list them with `nix build --dry-run .#packages.<system>.mistral-vibe` ("will be built") and add the missing ones.
 
 - Binary: `vibe`
 - Version follows the pinned `nixpkgs`; no update script needed.
 - Applied to `pkgs.mistral-vibe` by the overlay in `nixosModules.development` / `desktop` / `wsl`; also available directly as `nixos-dev.packages.${system}.mistral-vibe`.
+- Installed (`vibe` on `PATH`) only by the exported `nixosModules.development` / `desktop` / `wsl`, not by this flake's own `nixosConfigurations`.
 
 
 ## Updating all
