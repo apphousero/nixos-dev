@@ -70,6 +70,9 @@ in
       };
       interop.register = lib.mkDefault true;
       usbip.enable = lib.mkDefault true;
+      extraBin = lib.mkIf config.wsl.docker-desktop.enable [
+        { src = "${pkgs.coreutils}/bin/test"; }
+      ];
     };
 
     services.vscode-server.enable = lib.mkDefault true;

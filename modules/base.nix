@@ -215,7 +215,7 @@ in
   _module.args.sharedShellAliases = {
     la = "eza -la";
     l = "la";
-    lzd = "lazydocker";
+    lz = "lazydocker";
     lg = "lazygit";
     lj = "lazyjournal";
     gs = "git status";
