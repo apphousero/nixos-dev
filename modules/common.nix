@@ -148,6 +148,7 @@ in
         stdenv.cc.cc
         zlib
         openssl
+        icu
       ];
     };
     ssh.startAgent = lib.mkDefault true;
