@@ -30,6 +30,7 @@ in
       default = true;
     };
     dotnet.useOmnisharp = lib.mkEnableOption "OmniSharp instead of Roslyn for C# in nixvim";
+    terraform.enable = lib.mkEnableOption "Terraform language server in nixvim";
   };
 
   config.programs.nixvim = {

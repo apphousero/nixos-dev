@@ -20,6 +20,7 @@
       gitcommit
       gitignore
       go
+      hcl
       html
       java
       javascript
@@ -36,6 +37,7 @@
       rust
       sql
       ssh_config
+      terraform
       toml
       tsx
       typescript
