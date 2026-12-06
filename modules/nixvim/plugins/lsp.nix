@@ -1,4 +1,5 @@
 {
+  config,
   lib,
   sharedPackages,
   devPackages,
@@ -124,6 +125,7 @@ in
         };
       };
       sqls.enable = true;
+      terraformls.enable = lib.mkDefault config.nixos-dev.nixvim.terraform.enable;
       ts_ls.enable = lib.mkDefault hasNodejs;
       yamlls.enable = true;
     };

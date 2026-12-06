@@ -133,6 +133,7 @@ When the option is off, the `minuet` source and `<A-y>` mapping are not added to
 | nil_ls | Nix | Always |
 | roslyn/omnisharp | C# | .NET SDK installed; omnisharp when `nixos-dev.nixvim.dotnet.useOmnisharp` is enabled (default `false`; `lib.mkDefault true` in `development.nix`, `home.nix` and `server.nix`), roslyn otherwise |
 | pylsp | Python | Python installed |
+| terraformls | Terraform | `nixos-dev.nixvim.terraform.enable` (default `false`; `lib.mkDefault true` in `development.nix`) |
 | tsserver | TypeScript/JavaScript | Node.js installed |
 | yamlls | YAML | Always |
 
