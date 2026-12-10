@@ -119,7 +119,7 @@ When the option is off, the `minuet` source and `<A-y>` mapping are not added to
 | Server | Language | Condition |
 |--------|----------|-----------|
 | bashls | Bash/Shell | Always |
-| clangd | C/C++ | Always |
+| clangd | C/C++ | `nixos-dev.nixvim.clangd.enable` (default `true`; `lib.mkDefault false` in `server.nix`) |
 | cssls | CSS | Node.js installed |
 | dockerls | Docker | Always |
 | eslint | JavaScript/TypeScript | Node.js installed |
@@ -129,7 +129,6 @@ When the option is off, the `minuet` source and `<A-y>` mapping are not added to
 | java_language_server | Java | JDK installed |
 | jsonls | JSON | Always |
 | lua_ls | Lua | Always |
-| marksman | Markdown | Always |
 | nil_ls | Nix | Always |
 | roslyn/omnisharp | C# | .NET SDK installed; omnisharp when `nixos-dev.nixvim.dotnet.useOmnisharp` is enabled (default `false`; `lib.mkDefault true` in `development.nix`, `home.nix` and `server.nix`), roslyn otherwise |
 | pylsp | Python | Python installed |

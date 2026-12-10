@@ -26,6 +26,9 @@ in
     copilot.code = lib.mkEnableOption "GitHub Copilot completions in nixvim";
     mistral.chat = lib.mkEnableOption "Mistral CodeCompanion chat in nixvim";
     mistral.code = lib.mkEnableOption "Mistral minuet completions in nixvim";
+    clangd.enable = lib.mkEnableOption "clangd C/C++ language server in nixvim" // {
+      default = true;
+    };
     dotnet.enable = lib.mkEnableOption ".NET SDK, debugger and C# language server in nixvim" // {
       default = true;
     };

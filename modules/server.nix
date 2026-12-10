@@ -8,6 +8,7 @@
     ./common.nix
   ];
   nixos-dev.nixvim.dotnet.enable = lib.mkDefault false;
+  nixos-dev.nixvim.clangd.enable = lib.mkDefault false;
 
   environment.systemPackages = with pkgs; [
     # ping but with graph
