@@ -136,8 +136,6 @@ in
     unzip
     # Alternative to curl
     wget
-    # Vault CLI
-    vault-bin
     # Dev alternative to tmux
     zellij
     # Zip
