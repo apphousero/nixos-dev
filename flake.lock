@@ -408,11 +408,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796564329,
-        "narHash": "sha256-RiL60YRZS9v0oA9VOyoKBsCXRB3fdGfHnxz1MYgMp5c=",
+        "lastModified": 1796923313,
+        "narHash": "sha256-qqAsCS2gCwEeqjQeGl62k/17tpxuAj912R+L2BrKhIg=",
         "owner": "apphousero",
         "repo": "oh-my-pi-flake",
-        "rev": "3be29abe50f01e6fea942a7dd1a1e8915a77f5ee",
+        "rev": "8572b413da90982f8a565bb9815c9b943e11128a",
         "type": "github"
       },
       "original": {
