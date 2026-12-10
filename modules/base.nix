@@ -180,10 +180,6 @@ in
     #nodejs_20
     #nodejs_18
     node-gyp
-    # aaah, mermaid
-    (mermaid-cli.override (
-      lib.optionalAttrs stdenv.hostPlatform.isx86_64 { chromium = google-chrome; }
-    ))
     # HTTP load generator
     oha
     # For docs
