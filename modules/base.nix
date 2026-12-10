@@ -7,7 +7,6 @@ let
   dotnetSdk =
     with pkgs.dotnetCorePackages;
     combinePackages [
-      sdk_8_0
       sdk_10_0
     ];
 in
@@ -136,8 +135,6 @@ in
     unzip
     # Alternative to curl
     wget
-    # Vault CLI
-    vault-bin
     # Dev alternative to tmux
     zellij
     # Zip

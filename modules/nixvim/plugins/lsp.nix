@@ -75,7 +75,7 @@ in
     ];
     servers = {
       bashls.enable = true;
-      clangd.enable = true;
+      clangd.enable = lib.mkDefault config.nixos-dev.nixvim.clangd.enable;
       cssls.enable = lib.mkDefault hasNodejs;
       csharp_ls = {
         enable = false;
@@ -103,7 +103,6 @@ in
       java_language_server.enable = lib.mkDefault hasJava;
       jsonls.enable = true;
       lua_ls.enable = true;
-      marksman.enable = true;
       nil_ls = {
         enable = true;
         config.settings.nil.nix.flake.autoArchive = true;
